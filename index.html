@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavin.Projectz.Zone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#000;
+--text:#fff;
+--glass:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.12);
+}
+
+body.light{
+--bg:#fff;
+--text:#000;
+--glass:rgba(0,0,0,0.06);
+--border:rgba(0,0,0,0.12);
+}
+
+body{
+margin:0;
+font-family:Poppins;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1300px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px;
+background:var(--glass);
+backdrop-filter:blur(20px);
+border-radius:20px;
+border:1px solid var(--border);
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* BUTTON */
+.btn{
+padding:10px 14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+/* YT */
+.yt{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+border-radius:12px;
+background:var(--glass);
+border:1px solid var(--border);
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:70px;
+background:linear-gradient(45deg,#ff0000,#b026ff,#ff4444);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* SECTION */
+.section{
+padding:90px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:var(--glass);
+color:var(--text);
+margin-bottom:20px;
+}
+
+/* GRID */
+#container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--glass);
+border:1px solid var(--border);
+padding:18px;
+border-radius:18px;
+}
+
+.card h3{
+margin:0;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* OPEN PAGE */
+pre{
+background:#111;
+padding:20px;
+border-radius:15px;
+white-space:pre-wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">KPZ</div>
+
+<div style="display:flex;gap:8px;align-items:center;">
+
+<a class="yt" href="https://www.youtube.com/@kavin_projectz_zone" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="22">
+</a>
+
+<button class="btn" onclick="toggleTheme()">Theme</button>
+<button class="btn" onclick="admin()">Admin</button>
+
+</div>
+
+</nav>
+
+<div class="hero">
+<h1>Kavin Projectz Zone</h1>
+<p>Arduino • ESP32 • IoT</p>
+</div>
+
+<div class="section">
+
+<input id="search" placeholder="Search..." onkeyup="search()">
+
+<div id="container"></div>
+
+</div>
+
+<script>
+
+const API="https://sheetdb.io/api/v1/ccavvewimqpo8";
+
+/* THEME */
+function toggleTheme(){
+document.body.classList.toggle("light");
+localStorage.setItem("t",document.body.classList.contains("light"));
+}
+
+if(localStorage.getItem("t")==="true"){
+document.body.classList.add("light");
+}
+
+/* LOAD */
+async function load(){
+let r=await fetch(API);
+let d=await r.json();
+
+container.innerHTML="";
+
+d.forEach((p,i)=>{
+container.innerHTML+=`
+<div class="card">
+<h3>${p.name}</h3>
+<p>${p.comp}</p>
+<button class="btn" onclick="openP(${i})">OPEN</button>
+</div>
+`;
+});
+}
+
+/* OPEN */
+async function openP(i){
+let r=await fetch(API);
+let d=await r.json();
+let p=d[i];
+
+let w=window.open();
+
+w.document.write(`
+<body style="background:#000;color:#fff;font-family:Poppins;padding:20px;">
+<h1>${p.name}</h1>
+<h3>Components</h3>
+<p>${p.comp}</p>
+<h3>Code</h3>
+<pre>${p.code}</pre>
+</body>
+`);
+}
+
+/* ADMIN */
+function admin(){
+
+let w=window.open();
+
+w.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:#000;
+color:#fff;
+font-family:Poppins;
+padding:20px;
+}
+.box{max-width:600px;margin:auto;}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border:none;
+border-radius:10px;
+background:#222;
+color:#fff;
+}
+
+.btn{
+padding:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+color:#fff;
+cursor:pointer;
+width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Admin Login</h2>
+
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
+
+<button class="btn" onclick="login()">Login</button>
+
+<div id="panel" style="display:none;margin-top:15px;">
+
+<h3>Upload Project</h3>
+
+<input id="name" placeholder="Project Name">
+<textarea id="comp" placeholder="Components"></textarea>
+<textarea id="code" placeholder="Code"></textarea>
+
+<button class="btn" onclick="save()">Upload</button>
+
+</div>
+
+</div>
+
+<script>
+
+const API="${API}";
+
+/* LOGIN */
+function login(){
+if(document.getElementById("u").value==="admin" &&
+document.getElementById("p").value==="kpz2026"){
+document.getElementById("panel").style.display="block";
+}else alert("Wrong login");
+}
+
+/* FIXED UPLOAD (REAL WORKING) */
+async function save(){
+
+const name=document.getElementById("name").value;
+const comp=document.getElementById("comp").value;
+const code=document.getElementById("code").value;
+
+if(!name || !comp || !code){
+alert("Fill all fields");
+return;
+}
+
+await fetch(API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+data:{
+name:name,
+comp:comp,
+code:code
+}
+})
+});
+
+alert("Uploaded Successfully!");
+window.close();
+
+}
+
+<\/script>
+
+</body>
+</html>
+`);
+
+}
+
+/* SEARCH */
+function search(){
+let v=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none";
+});
+}
+
+load();
+
+</script>
+
+</body>
+</html>
